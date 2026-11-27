@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จดหมายน้อยถึงหมาเด็ก 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Itim&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffe3ea;
+    --paper: #fffafb;
+    --berry: #d6336c;
+    --berry-dark: #a61e4d;
+    --peach: #ffb8a8;
+    --mint: #c5ecdc;
+    --ink: #5a2a3c;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: 'Mali', 'Itim', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; overflow: hidden;
+    background-image: radial-gradient(circle at 15% 20%, #fff 0 2px, transparent 3px),
+                      radial-gradient(circle at 80% 70%, #fff 0 2px, transparent 3px);
+    background-size: 60px 60px, 90px 90px;
+  }
+  .float { position: fixed; bottom: -40px; pointer-events: none; animation: rise linear infinite; opacity: .7; }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+
+  /* ซองจดหมาย */
+  .env-wrap { text-align: center; }
+  .env {
+    position: relative; width: min(320px, 86vw); height: 214px; margin: 0 auto; cursor: pointer;
+    background: #ffc2d1; border-radius: 14px; perspective: 900px;
+    box-shadow: 0 8px 0 var(--peach), 0 22px 34px rgba(214, 51, 108, .22);
+    transition: transform .2s, opacity .5s;
+    animation: bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  .env:hover { transform: scale(1.03) rotate(-1deg); }
+  .env:focus-visible { outline: 3px solid var(--berry-dark); outline-offset: 5px; }
+  .env .front { position: absolute; inset: 0; background: #ffd9e3; border-radius: 14px;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+  .env .flap { position: absolute; top: 0; left: 0; width: 100%; height: 58%; background: #ffaec4;
+    clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .6s ease; z-index: 2; }
+  .env.open .flap { transform: rotateX(180deg); }
+  .env .seal { position: absolute; left: 50%; top: 48%; width: 42px; height: 42px; margin: -21px 0 0 -21px; z-index: 3;
+    border-radius: 50%; background: var(--berry); color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 3px 0 var(--berry-dark); animation: beat 1.4s ease-in-out infinite; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  .env.open .seal { opacity: 0; animation: none; transition: opacity .3s; }
+  .env .to { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 1; font-family: 'Itim', sans-serif;
+    font-size: 21px; color: var(--berry-dark); }
+  .env.gone { opacity: 0; pointer-events: none; }
+  .hint { font-size: 15px; margin-top: 26px; color: var(--berry-dark); }
+
+  @keyframes letterUp { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .card.show { animation: letterUp .6s ease both; }
+
+  .card {
+    width: min(380px, 100%);
+    background: var(--paper);
+    border-radius: 28px;
+    padding: 34px 26px 28px;
+    text-align: center;
+    box-shadow: 0 10px 0 var(--peach), 0 24px 40px rgba(214, 51, 108, .18);
+    position: relative;
+  }
+  .card::before {
+    content: '🎀'; position: absolute; top: -22px; left: 50%; transform: translateX(-50%) rotate(-8deg);
+    font-size: 42px;
+  }
+  .emoji { font-size: 64px; display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.06); } }
+
+  h1 { font-family: 'Itim', sans-serif; font-size: 30px; margin: 10px 0 6px; color: var(--berry-dark); font-weight: 400; }
+  p { font-size: 17px; line-height: 1.7; margin: 8px 0; }
+  .note {
+    background: var(--mint); border-radius: 16px; padding: 12px 14px; margin: 16px 0 22px; font-size: 16px;
+    transform: rotate(-1.5deg);
+  }
+  .btns { display: flex; gap: 12px; justify-content: center; align-items: center; min-height: 56px; flex-wrap: wrap; }
+  button {
+    font-family: inherit; font-size: 17px; font-weight: 600; border: 0; cursor: pointer;
+    padding: 12px 22px; border-radius: 999px; transition: transform .15s;
+  }
+  button:focus-visible { outline: 3px solid var(--berry-dark); outline-offset: 3px; }
+  .yes { background: var(--berry); color: #fff; box-shadow: 0 5px 0 var(--berry-dark); }
+  .yes:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--berry-dark); }
+  .no { background: #f1e1e6; color: var(--ink); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 6px; }
+  .opt {
+    background: #fff; color: var(--ink); border: 2px dashed var(--peach); border-radius: 20px;
+    padding: 16px 8px; font-size: 16px; line-height: 1.4;
+  }
+  .opt span { display: block; font-size: 34px; margin-bottom: 4px; }
+  .opt:hover { background: var(--mint); border-style: solid; transform: rotate(-2deg) scale(1.04); }
+  .back { background: none; color: var(--ink); font-size: 15px; font-weight: 400; opacity: .7; margin-top: 8px; padding: 8px 12px; }
+  .hidden { display: none; }
+  .small { font-size: 14px; opacity: .7; margin-top: 18px; }
+
+  @media (prefers-reduced-motion: reduce) { .float, .emoji, .env, .seal { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="env-wrap" id="envWrap">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="เปิดซองจดหมาย">
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+    <div class="to" id="envTo">ถึง กิ๊ฟคนน่ารัก</div>
+  </div>
+  <p class="hint">มีจดหมายส่งถึงตัวนะ แตะเพื่อเปิด 💌</p>
+</div>
+
+<main class="card hidden" id="ask">
+  <div class="emoji">🐰</div>
+  <h1 id="title">ถึง ต้าวคนน่ารัก</h1>
+  <p>ช่วงนี้ยิ้มของตัว<br>ทำให้วันธรรมดาของเค้า<br>หวานขึ้นเป็นกอง 🍓</p>
+  <div class="note">ถ้าเสาร์นี้ว่าง<br>ไปกินขนมด้วยกันไหม? เค้าเลี้ยงเอง 🧁</div>
+  <div class="btns">
+    <button class="yes" id="yes">ไปสิ 💗</button>
+    <button class="no" id="no">ขอคิดดูก่อน</button>
+  </div>
+  <p class="small">(ปุ่มขวาดูท่าจะขี้อายนะ)</p>
+</main>
+
+<main class="card hidden" id="pick">
+  <div class="emoji">🥺</div>
+  <h1>เย้! งั้นตัวอยากไปไหน?</h1>
+  <p>เลือกได้เลย เค้าตามใจหมดเลย</p>
+  <div class="opts">
+    <button class="opt" data-t="กินขนมหวาน"><span>🧁</span>กินขนมหวาน</button>
+    <button class="opt" data-t="นั่งคาเฟ่"><span>☕</span>นั่งคาเฟ่</button>
+    <button class="opt" data-t="ดูหนัง"><span>🎬</span>ดูหนัง</button>
+    <button class="opt" data-t="เดินเล่นถ่ายรูป"><span>📸</span>เดินเล่นถ่ายรูป</button>
+  </div>
+</main>
+
+<main class="card hidden" id="sub">
+  <div class="emoji" id="subEmoji">😋</div>
+  <h1 id="subTitle">ชอบแบบไหนครับ?</h1>
+  <p>เลือกอีกนิดนึงนะ เค้าจะได้พาไปถูก</p>
+  <div class="opts" id="subOpts"></div>
+  <button class="back" id="back">← ย้อนกลับ</button>
+</main>
+
+<main class="card hidden" id="done">
+  <div class="emoji">🥰</div>
+  <h1>เย้! ตกลงนะ</h1>
+  <p>วันเสาร์เราไป<b id="chosen"></b>กัน<br><span id="subChosen"></span><br>เดี๋ยวทักไปนัดเวลา<br>เค้าจะได้เจอตัวแล้ววว 💕</p>
+  <p class="small">— จากคนที่แอบยิ้มอยู่หน้าจอ</p>
+  <p class="small hidden" id="sentNote">(คำตอบนี้ถูกส่งไปให้เค้าแล้วนะ 💌)</p>
+</main>
+
+<script>
+  // ===== ตั้งค่าการส่งคำตอบกลับมาหาเจ้าของ (ใส่แค่ช่องทางเดียวก็พอ) =====
+  const FEEDBACK = {
+    email: 'bestrockza14@gmail.com',   // ส่งเข้าอีเมลนี้ผ่าน FormSubmit (ยืนยันครั้งแรกครั้งเดียว)
+    formspree: '',        // ส่งเข้าอีเมล เช่น 'https://formspree.io/f/xxxxxxxx'
+    discord: '',          // Discord webhook URL
+    telegramToken: '',    // Telegram bot token
+    telegramChatId: ''    // Telegram chat id ของคุณ
+  };
+  const feedbackOn = !!(FEEDBACK.email || FEEDBACK.formspree || FEEDBACK.discord || (FEEDBACK.telegramToken && FEEDBACK.telegramChatId));
+  let feedbackSent = false;
+
+  function sendFeedback(act, sub) {
+    if (feedbackSent || !feedbackOn) return;
+    feedbackSent = true;
+    const who = (new URLSearchParams(location.search).get('to')) || 'เธอ';
+    const text = '💌 ' + who + ' ตอบจดหมายแล้ว!\n' +
+      '• กิจกรรม: ' + act + '\n' +
+      '• แบบที่เลือก: ' + sub + '\n' +
+      '• กด "ขอคิดดูก่อน" ไป ' + n + ' ครั้ง ก่อนจะกด "ไปสิ"\n' +
+      '• เวลา: ' + new Date().toLocaleString('th-TH');
+    const post = (url, body, extra) => fetch(url, Object.assign({
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }, extra)).catch(() => {});   // ส่งไม่ได้ก็เงียบไว้ ไม่ให้กระทบหน้าเว็บ
+
+    if (FEEDBACK.email) post('https://formsubmit.co/ajax/' + encodeURIComponent(FEEDBACK.email),
+      { _subject: '💌 ' + who + ' ตอบจดหมายแล้ว!', message: text, activity: act, choice: sub, dodges: n },
+      { headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' } });
+    if (FEEDBACK.formspree) post(FEEDBACK.formspree, { message: text, activity: act, choice: sub, dodges: n },
+      { headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' } });
+    if (FEEDBACK.discord) post(FEEDBACK.discord, { content: text });
+    if (FEEDBACK.telegramToken && FEEDBACK.telegramChatId)
+      post('https://api.telegram.org/bot' + FEEDBACK.telegramToken + '/sendMessage',
+           { chat_id: FEEDBACK.telegramChatId, text: text });
+  }
+  // ใส่ชื่อเธอได้ที่ท้าย URL เช่น index.html?to=น้องมะลิ
+  const to = new URLSearchParams(location.search).get('to');
+  if (to) {
+    document.getElementById('title').textContent = 'ถึง ' + to;
+    document.getElementById('envTo').textContent = 'ถึง ' + to;
+  }
+
+  // หัวใจลอยพื้นหลัง
+  const icons = ['💗', '🌸', '💖', '🍓', '✨'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'float';
+    s.textContent = icons[i % icons.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = 16 + Math.random() * 22 + 'px';
+    s.style.animationDuration = 9 + Math.random() * 9 + 's';
+    s.style.animationDelay = -Math.random() * 14 + 's';
+    document.body.appendChild(s);
+  }
+
+  // เปิดซองจดหมาย
+  const env = document.getElementById('env');
+  function openEnv() {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    setTimeout(() => env.classList.add('gone'), 700);
+    setTimeout(() => {
+      document.getElementById('envWrap').classList.add('hidden');
+      const ask = document.getElementById('ask');
+      ask.classList.remove('hidden');
+      ask.classList.add('show');
+    }, 1100);
+  }
+  env.addEventListener('click', openEnv);
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openEnv(); });
+
+  // ปุ่ม "ขอคิดดูก่อน" หนีเมาส์/นิ้ว
+  const no = document.getElementById('no');
+  const yes = document.getElementById('yes');
+  const lines = ['ลองอีกที?', 'ใจร้ายอ่ะ 🥺', 'นะๆๆ', 'ไปด้วยกันเถอะ', 'จับไม่ได้หรอก~'];
+  let n = 0, scale = 1;
+  let spacer = null, lastX = -999, lastY = -999;
+  const M = 12; // ระยะห่างขั้นต่ำจากขอบหน้าจอ
+
+  function clampNo() {
+    if (no.parentElement !== document.body) return;
+    const maxX = document.documentElement.clientWidth - no.offsetWidth - M;
+    const maxY = document.documentElement.clientHeight - no.offsetHeight - M;
+    no.style.left = Math.min(Math.max(M, parseFloat(no.style.left) || M), Math.max(M, maxX)) + 'px';
+    no.style.top = Math.min(Math.max(M, parseFloat(no.style.top) || M), Math.max(M, maxY)) + 'px';
+  }
+
+  function dodge() {
+    // เปลี่ยนข้อความก่อน เพื่อให้วัดขนาดปุ่มได้ถูกต้อง
+    no.textContent = lines[n++ % lines.length];
+
+    // ย้ายปุ่มออกจากการ์ดไปไว้ที่ body เพื่อให้ fixed อิงกับหน้าจอจริงๆ
+    // (ถ้าอยู่ในการ์ดที่มี transform/animation ตำแหน่งจะเพี้ยนและหลุดกรอบ)
+    if (no.parentElement !== document.body) {
+      spacer = document.createElement('span');
+      spacer.style.width = no.offsetWidth + 'px';
+      spacer.style.height = no.offsetHeight + 'px';
+      no.parentElement.insertBefore(spacer, no);
+      document.body.appendChild(no);
+      no.style.position = 'fixed';
+      no.style.zIndex = 20;
+    }
+
+    const maxX = Math.max(M, document.documentElement.clientWidth - no.offsetWidth - M);
+    const maxY = Math.max(M, document.documentElement.clientHeight - no.offsetHeight - M);
+    let x, y, tries = 0;
+    do {
+      x = M + Math.random() * (maxX - M);
+      y = M + Math.random() * (maxY - M);
+      tries++;
+    } while (tries < 10 && Math.hypot(x - lastX, y - lastY) < 150); // ไม่ไปโผล่ใกล้ที่เดิม
+    lastX = x; lastY = y;
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+
+    scale = Math.min(scale + 0.12, 1.8);
+    yes.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', clampNo);
+  no.addEventListener('mouseenter', dodge);
+  no.addEventListener('touchstart', e => { e.preventDefault(); dodge(); }, { passive: false });
+  no.addEventListener('click', dodge);
+
+  // กดตกลง -> เลือกกิจกรรม
+  yes.addEventListener('click', () => {
+    document.getElementById('ask').classList.add('hidden');
+    no.classList.add('hidden');
+    document.getElementById('pick').classList.remove('hidden');
+  });
+
+  // ตัวเลือกย่อยของแต่ละกิจกรรม
+  const subs = {
+    'กินขนมหวาน': { e: '🧁', q: 'อยากกินอะไรหวานๆ?', o: [['🍧','บิงซู'], ['🍦','ไอศกรีม'], ['🥞','แพนเค้กนุ่มๆ'], ['🧋','ชานมไข่มุก']] },
+    'นั่งคาเฟ่':  { e: '☕', q: 'คาเฟ่สไตล์ไหนดี?', o: [['🐱','คาเฟ่แมว'], ['🌿','คาเฟ่สวน'], ['🤍','คาเฟ่มินิมอล'], ['📚','คาเฟ่หนังสือ']] },
+    'ดูหนัง':     { e: '🎬', q: 'อยากดูแนวไหน?', o: [['💕','โรแมนติก'], ['😂','ตลก'], ['👻','ผี (ให้เรากอดนะ)'], ['🎨','การ์ตูน']] },
+    'เดินเล่นถ่ายรูป': { e: '📸', q: 'เดินเล่นที่ไหนดี?', o: [['🌳','สวนสาธารณะ'], ['🏮','ตลาดนัด'], ['🛕','วัดสวยๆ'], ['🌅','ที่ชมพระอาทิตย์ตก']] }
+  };
+  let chosenAct = '';
+
+  document.querySelectorAll('#pick .opt').forEach(b => b.addEventListener('click', () => {
+    chosenAct = b.dataset.t;
+    const d = subs[chosenAct];
+    document.getElementById('subEmoji').textContent = d.e;
+    document.getElementById('subTitle').textContent = d.q;
+    const box = document.getElementById('subOpts');
+    box.innerHTML = '';
+    d.o.forEach(([ic, label]) => {
+      const x = document.createElement('button');
+      x.className = 'opt';
+      x.innerHTML = '<span>' + ic + '</span>' + label;
+      x.addEventListener('click', () => finish(label));
+      box.appendChild(x);
+    });
+    document.getElementById('pick').classList.add('hidden');
+    document.getElementById('sub').classList.remove('hidden');
+  }));
+
+  document.getElementById('back').addEventListener('click', () => {
+    document.getElementById('sub').classList.add('hidden');
+    document.getElementById('pick').classList.remove('hidden');
+  });
+
+  // เลือกครบ -> หน้าจบ + หัวใจลอย
+  function finish(subLabel) {
+    document.getElementById('chosen').textContent = chosenAct;
+    document.getElementById('subChosen').textContent = 'ที่ตัวเลือกคือ "' + subLabel + '" 💗';
+    document.getElementById('sub').classList.add('hidden');
+    document.getElementById('done').classList.remove('hidden');
+    sendFeedback(chosenAct, subLabel);
+    if (feedbackOn) document.getElementById('sentNote').classList.remove('hidden');
+    for (let i = 0; i < 40; i++) {
+      const h = document.createElement('span');
+      h.className = 'float';
+      h.textContent = icons[i % icons.length];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = 20 + Math.random() * 28 + 'px';
+      h.style.animationDuration = 3 + Math.random() * 3 + 's';
+      h.style.animationDelay = Math.random() * 1.2 + 's';
+      h.style.opacity = 1;
+      document.body.appendChild(h);
+    }
+  }
+</script>
+</body>
+</html>
